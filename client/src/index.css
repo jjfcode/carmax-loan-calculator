@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────
+   CarMax Auto Finance — Paleta personalizada
+   Azul marino corporativo + acento ámbar
+   ────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 216 33% 97%;
+    --foreground: 218 40% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 218 40% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 40% 10%;
+
+    /* Primary — Azul CarMax */
+    --primary: 216 72% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary */
+    --secondary: 216 30% 90%;
+    --secondary-foreground: 216 50% 20%;
+
+    /* Muted */
+    --muted: 216 20% 94%;
+    --muted-foreground: 216 15% 48%;
+
+    /* Accent — Ámbar para ahorros/resaltados */
+    --accent: 38 92% 50%;
+    --accent-foreground: 218 40% 10%;
+
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders / Input / Ring */
+    --border: 216 20% 85%;
+    --input: 216 20% 85%;
+    --ring: 216 72% 35%;
+
+    --radius: 0.625rem;
+
+    /* Fonts */
+    --font-sans: 'Satoshi', 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+    /* Chart colors */
+    --chart-1: 216 72% 25%;
+    --chart-2: 38 92% 50%;
+    --chart-3: 142 60% 40%;
+    --chart-4: 0 72% 51%;
+    --chart-5: 188 60% 40%;
+
+    /* Savings green */
+    --savings: 142 60% 40%;
+    --savings-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 218 40% 8%;
+    --foreground: 216 20% 92%;
+    --card: 218 35% 11%;
+    --card-foreground: 216 20% 92%;
+    --popover: 218 35% 11%;
+    --popover-foreground: 216 20% 92%;
+
+    --primary: 216 72% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 218 30% 18%;
+    --secondary-foreground: 216 20% 85%;
+
+    --muted: 218 25% 15%;
+    --muted-foreground: 216 15% 55%;
+
+    --accent: 38 92% 55%;
+    --accent-foreground: 218 40% 8%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 218 25% 20%;
+    --input: 218 25% 20%;
+    --ring: 216 72% 55%;
+
+    --chart-1: 216 72% 55%;
+    --chart-2: 38 92% 55%;
+    --chart-3: 142 55% 50%;
+    --chart-4: 0 65% 55%;
+    --chart-5: 188 55% 50%;
+
+    --savings: 142 55% 50%;
+    --savings-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cabinet Grotesk', 'Satoshi', sans-serif;
+    text-wrap: balance;
+    line-height: 1.15;
+  }
+}
+
+/* Animaciones suaves */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .savings-badge {
+    background: hsl(var(--savings));
+    color: hsl(var(--savings-foreground));
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tabla de pagos scrollable */
+.amortization-table tbody tr:hover {
+  background: hsl(var(--muted) / 0.5);
+}
+
+/* Gradiente hero */
+.hero-gradient {
+  background: linear-gradient(135deg, hsl(216 72% 20%) 0%, hsl(218 60% 32%) 100%);
+}
